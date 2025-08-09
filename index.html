@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remote Camera Control System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- iOS Camera Simulation -->
+        <div class="ios-camera-container">
+            <div class="phone-frame">
+                <div class="camera-interface">
+                    <!-- Status Bar -->
+                    <div class="status-bar">
+                        <div class="time" id="currentTime">10:00</div>
+                        <div class="status-indicators">
+                            <div class="connection-indicator" id="connectionStatus">
+                                <div class="connection-dot"></div>
+                            </div>
+                            <div class="battery-indicator" id="batteryIndicator">
+                                <div class="battery-level" id="batteryLevel"></div>
+                                <span id="batteryPercentage">85%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Camera Preview Area -->
+                    <div class="camera-preview">
+                        <div class="preview-overlay">
+                            <div class="recording-indicator" id="recordingIndicator">
+                                <div class="rec-dot"></div>
+                                <span>REC</span>
+                                <span id="recordingDuration">00:00</span>
+                            </div>
+                            
+                            <div class="camera-grid" id="cameraGrid">
+                                <div class="grid-line"></div>
+                                <div class="grid-line"></div>
+                                <div class="grid-line vertical"></div>
+                                <div class="grid-line vertical"></div>
+                            </div>
+
+                            <div class="focus-indicator" id="focusIndicator">
+                                <div class="focus-square"></div>
+                            </div>
+
+                            <div class="temperature-display" id="temperatureDisplay">
+                                <div class="temp-icon">🌡️</div>
+                                <span id="temperatureValue">72°F</span>
+                            </div>
+                        </div>
+
+                        <!-- Camera Preview Simulation -->
+                        <div class="preview-simulation">
+                            <div class="preview-gradient"></div>
+                            <div class="preview-text">Camera Preview</div>
+                        </div>
+                    </div>
+
+                    <!-- Camera Controls -->
+                    <div class="camera-controls">
+                        <div class="top-controls">
+                            <button class="control-btn" id="flashBtn">
+                                <span class="flash-icon">⚡</span>
+                            </button>
+                            <button class="control-btn" id="gridBtn">
+                                <span class="grid-icon">⊞</span>
+                            </button>
+                            <button class="control-btn" id="settingsBtn">
+                                <span class="settings-icon">⚙️</span>
+                            </button>
+                        </div>
+
+                        <div class="main-controls">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn" id="zoomOut">-</button>
+                                <span class="zoom-value" id="zoomValue">1.0x</span>
+                                <button class="zoom-btn" id="zoomIn">+</button>
+                            </div>
+
+                            <button class="record-button" id="recordButton">
+                                <div class="record-circle">
+                                    <div class="record-inner"></div>
+                                </div>
+                            </button>
+
+                            <button class="camera-flip-btn" id="cameraFlipBtn">
+                                <div class="flip-icon">🔄</div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Web Control Panel -->
+        <div class="control-panel">
+            <div class="panel-header">
+                <h1>Remote Camera Control</h1>
+                <div class="connection-status" id="webConnectionStatus">
+                    <div class="status-dot"></div>
+                    <span>Connected</span>
+                </div>
+            </div>
+
+            <div class="panel-content">
+                <!-- Main Recording Control -->
+                <div class="control-section">
+                    <h2>Recording Control</h2>
+                    <button class="main-record-btn" id="mainRecordBtn">
+                        <div class="record-icon"></div>
+                        <span id="recordBtnText">Start Recording</span>
+                    </button>
+                    <div class="recording-info" id="recordingInfo">
+                        <span class="duration-label">Duration:</span>
+                        <span id="webRecordingDuration">00:00</span>
+                    </div>
+                </div>
+
+                <!-- Battery Status -->
+                <div class="control-section">
+                    <h2>Battery Status</h2>
+                    <div class="battery-display">
+                        <div class="battery-visual">
+                            <div class="battery-shell">
+                                <div class="battery-fill" id="batteryFill"></div>
+                                <div class="battery-tip"></div>
+                            </div>
+                            <span class="battery-text" id="webBatteryText">85%</span>
+                        </div>
+                        <div class="battery-details">
+                            <div class="detail-item">
+                                <span>Voltage:</span>
+                                <span id="batteryVoltage">3.7V</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Temperature Monitoring -->
+                <div class="control-section">
+                    <h2>Temperature</h2>
+                    <div class="temperature-gauge">
+                        <div class="gauge-container">
+                            <div class="gauge-bg">
+                                <div class="gauge-fill" id="temperatureGauge"></div>
+                            </div>
+                            <div class="gauge-value" id="webTemperatureValue">72°F</div>
+                        </div>
+                        <div class="temp-status" id="tempStatus">Normal</div>
+                    </div>
+                </div>
+
+                <!-- Camera Settings -->
+                <div class="control-section">
+                    <h2>Camera Settings</h2>
+                    <div class="settings-grid">
+                        <div class="setting-item">
+                            <label>Quality:</label>
+                            <select id="qualitySelect" class="form-control">
+                                <option value="HD">HD</option>
+                                <option value="FHD">Full HD</option>
+                                <option value="4K">4K</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label>Frame Rate:</label>
+                            <select id="framerateSelect" class="form-control">
+                                <option value="30">30 FPS</option>
+                                <option value="60">60 FPS</option>
+                                <option value="120">120 FPS</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label>Focus Mode:</label>
+                            <select id="focusSelect" class="form-control">
+                                <option value="auto">Auto</option>
+                                <option value="manual">Manual</option>
+                                <option value="macro">Macro</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label>White Balance:</label>
+                            <select id="whiteBalanceSelect" class="form-control">
+                                <option value="auto">Auto</option>
+                                <option value="daylight">Daylight</option>
+                                <option value="cloudy">Cloudy</option>
+                                <option value="tungsten">Tungsten</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Telemetry Data -->
+                <div class="control-section">
+                    <h2>System Telemetry</h2>
+                    <div class="telemetry-grid">
+                        <div class="telemetry-item">
+                            <span class="label">Memory Usage:</span>
+                            <span id="memoryUsage">45%</span>
+                        </div>
+                        <div class="telemetry-item">
+                            <span class="label">Network:</span>
+                            <span id="networkStrength">85%</span>
+                        </div>
+                        <div class="telemetry-item">
+                            <span class="label">Storage:</span>
+                            <span id="storageAvailable">32GB</span>
+                        </div>
+                        <div class="telemetry-item">
+                            <span class="label">Bitrate:</span>
+                            <span id="bitrate">5000 Kbps</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
